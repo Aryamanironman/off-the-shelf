@@ -459,7 +459,6 @@ export const projects: Project[] = [
     stack: ['HTML', 'CSS', 'Vanilla JS'],
     language: 'JavaScript',
     color: '#D81B60',
-    live: 'https://aryamanironman.github.io/',
     code: 'https://github.com/Aryamanironman/Aryamanironman.github.io',
   },
   {
