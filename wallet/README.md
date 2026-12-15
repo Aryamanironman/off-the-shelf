@@ -2,10 +2,13 @@
 
 ## Signed pass ready to add
 
-A valid signed pass was generated with walletmcppass.com (their Pass Type ID
-`pass.com.arshwaraich.vps` signs it, so no Apple Developer account is needed).
-It uses the **store card** layout with a custom vermilion strip banner, the
-"Off the Shelf" serif logo, clean fields and a QR code to the portfolio:
+A valid signed pass is generated with TapIn (`tapin.wattreach.com`, free, no
+account; signed under their pass.com.wattreach.tapin identity). It uses a dark
+industrial "Safety Orange Grid" strip, the LinkedIn photo, "AI meets the real
+world." as the header line, AI/ML Engineer, Aryaman Sharma, and a QR code to
+the portfolio. TapIn adds its own fixed MEMBER OF / MEMBER NO. / POWERED BY
+fields. The custom Direction 03 strip (`strip-d3.png`) can be minted free with
+walletmcppass after the daily reset when the free quota is available.
 
 **Add to Apple Wallet:** https://aryaman-archive.vercel.app/off-the-shelf.pkpass
 
@@ -59,7 +62,7 @@ PassCreator or PassKit. Create a generic pass with:
 
 - Barcode type: QR, message `https://aryamanironman.github.io/`
 - Title: Aryaman Sharma / Off the Shelf
-- Subtitle: AI systems that show their receipts.
+- Subtitle: Where models meet the real world.
 - Background `#B2320E`, foreground `#F7F3EA`, label `#F7F3EA`
 - Upload `icon.png` (or the 512 icon) as the pass icon
 
