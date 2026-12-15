@@ -54,7 +54,7 @@ export default function LoadingScreen({
           </div>
         </div>
       </div>
-      <div className="loader-foot lbl">CASE 00 → 28 · SYDNEY · SCROLL DOWN TO OPEN</div>
+      <div className="loader-foot lbl">CASE 00 → 28 · SYDNEY · CLICK / TAP FOR SOUND · SCROLL TO OPEN</div>
     </div>
   );
 }
