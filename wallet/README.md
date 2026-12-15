@@ -3,12 +3,13 @@
 ## Signed pass ready to add
 
 A valid signed pass is generated with TapIn (`tapin.wattreach.com`, free, no
-account; signed under their pass.com.wattreach.tapin identity). It uses a dark
-industrial "Safety Orange Grid" strip, the LinkedIn photo, "AI meets the real
-world." as the header line, AI/ML Engineer, Aryaman Sharma, and a QR code to
-the portfolio. TapIn adds its own fixed MEMBER OF / MEMBER NO. / POWERED BY
-fields. The custom Direction 03 strip (`strip-d3.png`) can be minted free with
-walletmcppass after the daily reset when the free quota is available.
+account; signed under their pass.com.wattreach.tapin identity). It is signed via TapIn (`tapin.wattreach.com`) with the custom Direction 03
+industrial instrument strip artwork (dark graphite, ruler ticks, serif tagline
+"Where models meet the real world.", framed LinkedIn photo) attached as the
+TapIn strip image, plus AI/ML Engineer, Aryaman Sharma and a QR code to the
+portfolio. TapIn still prints its own fixed MEMBER OF / MEMBER NO. / POWERED BY
+fields. The exact walletmcppass Direction 03 pass (`strip-d3.png` with no TapIn
+fields) can be minted free after the daily reset when the free quota is available.
 
 **Add to Apple Wallet:** https://aryaman-archive.vercel.app/off-the-shelf.pkpass
 
