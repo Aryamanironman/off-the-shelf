@@ -3,7 +3,9 @@
 ## Signed pass ready to add
 
 A valid signed pass was generated with walletmcppass.com (their Pass Type ID
-`pass.com.arshwaraich.vps` signs it, so no Apple Developer account is needed):
+`pass.com.arshwaraich.vps` signs it, so no Apple Developer account is needed).
+It uses the **store card** layout with a custom vermilion strip banner, the
+"Off the Shelf" serif logo, clean fields and a QR code to the portfolio:
 
 **Add to Apple Wallet:** https://aryaman-archive.vercel.app/off-the-shelf.pkpass
 
