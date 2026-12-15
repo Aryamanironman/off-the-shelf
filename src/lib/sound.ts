@@ -81,6 +81,36 @@ function playUnlockCue(c: AudioContext) {
   }
 }
 
+/** Try to start audio on load where the browser's autoplay rules allow it. */
+export function primeSound() {
+  if (ctx || unlocked) return;
+  try {
+    const c = ensureCtx();
+    if (!c) return;
+    if (c.state === 'running') {
+      unlocked = true;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      if (ctx === c && c.state !== 'running') discardCtx(c);
+    }, 450);
+    void c.resume()
+      .then(() => {
+        if (ctx !== c) return;
+        if (c.state === 'running') {
+          window.clearTimeout(timer);
+          unlocked = true;
+        }
+      })
+      .catch(() => {
+        window.clearTimeout(timer);
+        if (ctx === c && c.state !== 'running') discardCtx(c);
+      });
+  } catch {
+    /* audio unavailable */
+  }
+}
+
 /** Call from a pointer / touch / key / click gesture so audio starts on first use. */
 export function unlockSound() {
   try {

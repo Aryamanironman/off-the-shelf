@@ -19,6 +19,7 @@ import {
   playThemeSwitch,
   setMuted,
   unlockSound,
+  primeSound,
 } from './lib/sound';
 import './App.css';
 
@@ -141,8 +142,9 @@ export default function App() {
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  // Unlock Web Audio on the very first real gesture, from the moment the app mounts.
+  // Start audio on load if the browser permits it, and unlock on the first real gesture.
   useEffect(() => {
+    primeSound();
     const unlock = () => unlockSound();
     const passiveCapture: AddEventListenerOptions = { passive: true, capture: true };
     window.addEventListener('pointerdown', unlock, passiveCapture);
