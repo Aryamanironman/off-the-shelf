@@ -7,6 +7,8 @@ let comp: DynamicsCompressorNode | null = null;
 let noiseBuffer: AudioBuffer | null = null;
 let muted = false;
 let unlocked = false;
+let unlockCuePlayed = false;
+let lockTimer = 0;
 let lastStep = 0;
 
 function ensureCtx(): AudioContext | null {
@@ -17,7 +19,7 @@ function ensureCtx(): AudioContext | null {
         window.AudioContext ||
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AC) return null;
-      ctx = new AC();
+      ctx = new AC({ latencyHint: 'interactive' });
       master = ctx.createGain();
       master.gain.value = muted ? 0 : 1;
       comp = ctx.createDynamicsCompressor();
@@ -36,11 +38,47 @@ function ensureCtx(): AudioContext | null {
   }
 }
 
-// Sounds are ignored until the first real user gesture has unlocked audio.
-// This keeps iOS Safari and Chrome from creating a locked context on page load.
+// Sounds are ignored until a real user gesture has actually started the context.
+// This keeps iOS Safari and Chrome from queueing sounds into a suspended context.
 function getCtx(): AudioContext | null {
   if (!unlocked) return null;
   return ensureCtx();
+}
+
+function discardCtx(c: AudioContext) {
+  try {
+    if (c.state !== 'closed') void c.close().catch(() => undefined);
+  } catch {
+    /* already closed */
+  }
+  if (ctx === c) {
+    ctx = null;
+    master = null;
+    comp = null;
+    noiseBuffer = null;
+  }
+  unlocked = false;
+}
+
+function playUnlockCue(c: AudioContext) {
+  if (muted || !master) return;
+  const t0 = c.currentTime;
+  const notes: Array<[number, number, number]> = [
+    [660, 0, 0.115],
+    [990, 0.055, 0.15],
+  ];
+  for (const [f, start, dur] of notes) {
+    const osc = c.createOscillator();
+    const g = c.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(f, t0 + start);
+    g.gain.setValueAtTime(0.0001, t0 + start);
+    g.gain.linearRampToValueAtTime(0.026, t0 + start + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+    osc.connect(g).connect(master);
+    osc.start(t0 + start);
+    osc.stop(t0 + start + dur + 0.02);
+  }
 }
 
 /** Call from a pointer / touch / key / click gesture so audio starts on first use. */
@@ -48,19 +86,46 @@ export function unlockSound() {
   try {
     const c = ensureCtx();
     if (!c) return;
-    unlocked = true;
+    const markRunning = () => {
+      if (ctx !== c || c.state !== 'running') return;
+      window.clearTimeout(lockTimer);
+      unlocked = true;
+      if (!unlockCuePlayed && !muted) {
+        unlockCuePlayed = true;
+        playUnlockCue(c);
+      }
+    };
+    if (c.state === 'running') {
+      markRunning();
+      return;
+    }
     // Play a one-sample silent buffer inside the gesture (iOS Web Audio unlock).
-    const buf = c.createBuffer(1, 1, c.sampleRate || 44100);
-    const src = c.createBufferSource();
-    src.buffer = buf;
-    src.connect(c.destination);
-    src.start(0);
-    const osc = c.createOscillator();
-    const gain = c.createGain();
-    gain.gain.value = 0.0001;
-    osc.connect(gain).connect(master ?? c.destination);
-    osc.start();
-    osc.stop(c.currentTime + 0.03);
+    try {
+      const buf = c.createBuffer(1, 1, c.sampleRate || 44100);
+      const src = c.createBufferSource();
+      src.buffer = buf;
+      src.connect(c.destination);
+      src.start(0);
+    } catch {
+      /* silent unlock buffer unavailable */
+    }
+    const activation = (navigator as Navigator & { userActivation?: { isActive: boolean } }).userActivation;
+    if (activation && !activation.isActive) {
+      // Wheel/scroll before any activation: try resume, but never let sounds queue in a suspended context.
+      window.clearTimeout(lockTimer);
+      lockTimer = window.setTimeout(() => {
+        if (ctx === c && c.state !== 'running') discardCtx(c);
+      }, 320);
+      void c.resume().then(markRunning).catch(() => undefined);
+      return;
+    }
+    // Trusted gesture: allow same-gesture sounds, and fall back to a clean context if resume stalls.
+    unlocked = true;
+    window.clearTimeout(lockTimer);
+    lockTimer = window.setTimeout(() => {
+      if (ctx === c && c.state !== 'running') discardCtx(c);
+    }, 320);
+    void c.resume().then(markRunning).catch(() => undefined);
   } catch {
     /* audio unavailable */
   }

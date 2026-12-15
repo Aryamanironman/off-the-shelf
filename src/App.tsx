@@ -141,6 +141,28 @@ export default function App() {
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
+  // Unlock Web Audio on the very first real gesture, from the moment the app mounts.
+  useEffect(() => {
+    const unlock = () => unlockSound();
+    const passiveCapture: AddEventListenerOptions = { passive: true, capture: true };
+    window.addEventListener('pointerdown', unlock, passiveCapture);
+    window.addEventListener('mousedown', unlock, passiveCapture);
+    window.addEventListener('touchstart', unlock, passiveCapture);
+    window.addEventListener('touchend', unlock, passiveCapture);
+    window.addEventListener('wheel', unlock, passiveCapture);
+    window.addEventListener('click', unlock, passiveCapture);
+    window.addEventListener('keydown', unlock, { capture: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock, passiveCapture);
+      window.removeEventListener('mousedown', unlock, passiveCapture);
+      window.removeEventListener('touchstart', unlock, passiveCapture);
+      window.removeEventListener('touchend', unlock, passiveCapture);
+      window.removeEventListener('wheel', unlock, passiveCapture);
+      window.removeEventListener('click', unlock, passiveCapture);
+      window.removeEventListener('keydown', unlock, { capture: true });
+    };
+  }, []);
+
   useEffect(() => {
     if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
@@ -537,12 +559,6 @@ export default function App() {
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', unlockSound, { passive: true });
-    window.addEventListener('wheel', unlockSound, { passive: true });
-    window.addEventListener('keydown', unlockSound);
-    window.addEventListener('touchstart', unlockSound, { passive: true });
-    window.addEventListener('touchend', unlockSound, { passive: true });
-    window.addEventListener('click', unlockSound, true);
     window.addEventListener('pointerup', endDrag);
     window.addEventListener('pointercancel', endDrag);
     window.addEventListener('wheel', onWheel, { passive: false });
@@ -552,12 +568,6 @@ export default function App() {
       cancelAnimationFrame(raf);
       window.clearTimeout(wheelTimerRef.current);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', unlockSound);
-      window.removeEventListener('wheel', unlockSound);
-      window.removeEventListener('keydown', unlockSound);
-      window.removeEventListener('touchstart', unlockSound);
-      window.removeEventListener('touchend', unlockSound);
-      window.removeEventListener('click', unlockSound, true);
       window.removeEventListener('pointerup', endDrag);
       window.removeEventListener('pointercancel', endDrag);
       window.removeEventListener('wheel', onWheel);
