@@ -158,7 +158,7 @@ export default function BookScene({
                 <br />
                 Sharma
               </div>
-              <div className="bf-sub">AI systems that show their receipts.</div>
+              <div className="bf-sub">Where models meet the real world.</div>
               <div className="bf-note">ABOUT ME INSIDE · 28 BUILDS</div>
               <div className="bf-foot">
                 <span>CASE 00</span>
@@ -196,7 +196,7 @@ export default function BookScene({
                 <span>ABOUT ME</span>
                 <span>ARYAMAN SHARMA</span>
               </div>
-              <h2 className="bb-heading">AI systems that show their receipts.</h2>
+              <h2 className="bb-heading">Where models meet the real world.</h2>
               <p className="bb-text">
                 Final-year Bachelor of Artificial Intelligence student at UTS in Sydney. I got into AI through
                 curiosity about how systems decide, and stayed to make them reliable enough to trust.

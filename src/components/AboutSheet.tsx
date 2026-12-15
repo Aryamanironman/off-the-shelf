@@ -120,7 +120,7 @@ export default function AboutSheet({ data, onClose }: { data: AboutData; onClose
           </div>
           <div className="dmask">
             <h2 id="about-title" className="rise d-title d-title--about">
-              AI systems that show their receipts.
+              Where models meet the real world.
             </h2>
           </div>
           <div className="dmask">
