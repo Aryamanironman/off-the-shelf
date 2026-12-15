@@ -1,0 +1,73 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.com.aryamanironman.offtheshelf",
+  "serialNumber": "offtheshelf-2026",
+  "teamIdentifier": "REPLACE_WITH_TEAM_ID",
+  "organizationName": "Aryaman Sharma",
+  "description": "Off the Shelf portfolio link",
+  "logoText": "Off the Shelf",
+  "foregroundColor": "rgb(247, 243, 234)",
+  "backgroundColor": "rgb(178, 50, 14)",
+  "labelColor": "rgb(247, 243, 234)",
+  "generic": {
+    "headerFields": [
+      {
+        "key": "title",
+        "label": "PORTFOLIO",
+        "value": "Aryaman Sharma"
+      }
+    ],
+    "primaryFields": [
+      {
+        "key": "tagline",
+        "label": "",
+        "value": "AI systems that show their receipts."
+      }
+    ],
+    "secondaryFields": [
+      {
+        "key": "role",
+        "label": "ROLE",
+        "value": "Applied AI Engineer \u00b7 Sydney"
+      }
+    ],
+    "auxiliaryFields": [
+      {
+        "key": "site",
+        "label": "SITE",
+        "value": "aryamanironman.github.io"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "about",
+        "label": "About",
+        "value": "Final-year Bachelor of Artificial Intelligence at UTS. 28 builds across computer vision, LLM and RAG pipelines, reinforcement learning and agents."
+      },
+      {
+        "key": "scan",
+        "label": "Scan",
+        "value": "Scan this pass QR code with the Camera app on another phone to open https://aryamanironman.github.io/"
+      },
+      {
+        "key": "contact",
+        "label": "Contact",
+        "value": "aryaman.sharma@student.uts.edu.au \u00b7 github.com/Aryamanironman \u00b7 linkedin.com/in/aryaman-sharma-734220353"
+      }
+    ]
+  },
+  "barcode": {
+    "format": "PKBarcodeFormatQR",
+    "message": "https://aryamanironman.github.io/",
+    "messageEncoding": "iso-8859-1",
+    "altText": "aryamanironman.github.io"
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "https://aryamanironman.github.io/",
+      "messageEncoding": "iso-8859-1",
+      "altText": "aryamanironman.github.io"
+    }
+  ]
+}

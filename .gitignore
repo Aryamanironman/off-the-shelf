@@ -6,3 +6,9 @@ shots/
 *.log
 .env
 .env.*
+wallet/*.pkpass
+wallet/manifest.json
+wallet/signature
+certs/
+*.p12
+*.pem
