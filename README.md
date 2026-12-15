@@ -57,4 +57,4 @@ npm run preview -- --host 0.0.0.0 --port 4180  # production preview, phone + des
 ## QR code and Apple Wallet
 
 - Branded QR card: https://aryamanironman.github.io/qr.png (source in `public/qr.png`, vector `public/qr.svg`) - scanning opens the portfolio.
-- Apple Wallet pass kit in `wallet/`: `pass.json` with a QR barcode to the portfolio, pass images and `build_pass.py`. Apple Wallet requires a pass signed with an Apple Developer Pass Type ID certificate; see `wallet/README.md` for signing instructions and no-developer-account options.
+- **Add to Apple Wallet:** https://aryaman-archive.vercel.app/off-the-shelf.pkpass (open in Safari on iPhone). A signed pass with a QR barcode to the portfolio, generated with walletmcppass.com; source and re-signing kit in `wallet/`.

@@ -1,5 +1,22 @@
 # Apple Wallet pass for Off the Shelf
 
+## Signed pass ready to add
+
+A valid signed pass was generated with walletmcppass.com (their Pass Type ID
+`pass.com.arshwaraich.vps` signs it, so no Apple Developer account is needed):
+
+**Add to Apple Wallet:** https://aryaman-archive.vercel.app/off-the-shelf.pkpass
+
+Open that link in **Safari on your iPhone** and tap **Add to Apple Wallet**.
+The file is also stored at `public/off-the-shelf.pkpass`. Vercel serves it with
+the required `application/vnd.apple.pkpass` content type (see `vercel.json`);
+GitHub Pages cannot set custom MIME types, so use the Vercel link for adding.
+
+The pass shows a QR code pointing at https://aryamanironman.github.io/ so any
+phone camera scan opens the portfolio. If you later get your own Apple
+Developer Pass Type ID certificate, re-sign with `build_pass.py` below to move
+the pass under your own identifier.
+
 Barcode message: `https://aryamanironman.github.io/` (QR format).
 Scanning the pass QR with the iPhone Camera (or any phone) opens the portfolio.
 

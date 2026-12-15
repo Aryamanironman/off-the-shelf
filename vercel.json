@@ -1,0 +1,12 @@
+{
+  "headers": [
+    {
+      "source": "/off-the-shelf.pkpass",
+      "headers": [
+        { "key": "Content-Type", "value": "application/vnd.apple.pkpass" },
+        { "key": "Content-Disposition", "value": "inline; filename=\"off-the-shelf.pkpass\"" },
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ]
+}
