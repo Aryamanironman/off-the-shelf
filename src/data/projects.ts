@@ -1,0 +1,693 @@
+export type Category = 'ML' | 'AGENTS' | 'WEB' | 'PRODUCT' | 'MORE';
+
+export type Project = {
+  id: string;
+  index: number;
+  title: string;
+  category: Category;
+  categoryLabel: string;
+  year: string;
+  hook: string;
+  description: string;
+  reflection: string;
+  metrics: { value: string; label: string }[];
+  stack: string[];
+  language?: string;
+  color: string;
+  live?: string;
+  code?: string;
+  status?: string;
+  image?: string;
+  image2?: string;
+  imagePos?: string;
+  fit?: 'cover' | 'contain';
+};
+
+export const projects: Project[] = [
+  {
+    id: 'night-shift',
+    index: 1,
+    title: 'NIGHT SHIFT',
+    category: 'WEB',
+    categoryLabel: 'CREATIVE WEB',
+    year: '2026',
+    hook: 'A portfolio that runs like a braindance.',
+    description:
+      'A rebuild of my site as a Cyberpunk 2077 braindance: a 3D Night City flythrough, a HUD rail instead of a navbar, project cards that open like datashards, and a real Corpo Daylight theme. Reduced-motion, no-JS and no-WebGL all have fallbacks.',
+    reflection:
+      'Making it feel like a game without making it unusable was the whole job. The city pauses offscreen, bloom renders at 0.72 resolution, and the daylight theme is a real theme, not a toggle for show.',
+    metrics: [
+      { value: '0', label: 'axe violations' },
+      { value: '60 / 45', label: 'fps cap desktop / mobile' },
+      { value: '2', label: 'themes, both AA' },
+    ],
+    stack: ['Three.js', 'GSAP ScrollTrigger', 'Lenis', 'Vanilla JS'],
+    language: 'CSS',
+    color: '#C2185B',
+    live: 'https://aryamanironman.github.io/night-shift/',
+    code: 'https://github.com/Aryamanironman/night-shift',
+    image: '/projects/night-shift/0.webp',
+    image2: '/projects/night-shift/1.webp',
+    imagePos: 'left center',
+    fit: 'contain',
+  },
+  {
+    id: 'matchcall',
+    index: 2,
+    title: 'MATCHCALL',
+    category: 'ML',
+    categoryLabel: 'COMPUTER VISION + LLM',
+    year: '2026',
+    hook: 'Every goal, called the moment it lands.',
+    description:
+      'A five-stage pipeline that turns a football match into a voiced commentary reel: score-bug spotting, YOLOv5lu and ByteTrack, grounded event description, GPT-2 LoRA commentary, and TTS mixed into the clip at the peak frame. A runtime validator rejects any line naming an invented team or score.',
+    reflection:
+      'A generative layer is only as good as the structured record underneath it. The runtime validator that rejects invented teams and scores did more for quality than any prompt tweak.',
+    metrics: [
+      { value: '10', label: 'moments called' },
+      { value: '174s', label: 'voiced commentary' },
+      { value: '0.795', label: 'mAP50 detector' },
+    ],
+    stack: ['YOLOv5lu', 'ByteTrack', 'GPT-2 LoRA', 'Fish Audio', 'ffmpeg'],
+    language: 'Python',
+    color: '#C62828',
+    code: 'https://github.com/Aryamanironman/matchcall',
+    image: '/projects/matchcall/0.webp',
+    image2: '/projects/matchcall/1.webp',
+  },
+  {
+    id: 'splitsense',
+    index: 3,
+    title: 'SPLITSENSE',
+    category: 'WEB',
+    categoryLabel: 'FINTECH',
+    year: '2026',
+    hook: 'One payment. Everyone paid.',
+    description:
+      'A brand captures one PayPal payment; Groq parses the deal brief into percentages only; the server computes every share in integer cents; one confirmation fires a PayPal Payouts batch to each collaborator. AG Grid keeps the ledger honest with live payout states and CSV export.',
+    reflection:
+      'AI proposes, the server disposes. The model can read percentages out of a brief, but it never decides how much money moves; integer cents do.',
+    metrics: [
+      { value: '1 → N', label: 'payment splits' },
+      { value: '22', label: 'tests passing' },
+      { value: 'INT', label: 'cent arithmetic' },
+    ],
+    stack: ['Next.js', 'PayPal Orders + Payouts', 'Groq', 'AG Grid'],
+    language: 'TypeScript',
+    color: '#D84315',
+    live: 'https://splitsense-rho.vercel.app',
+    code: 'https://github.com/Aryamanironman/splitsense',
+    image: '/projects/splitsense/0.webp',
+    image2: '/projects/splitsense/1.webp',
+    imagePos: 'left top',
+  },
+  {
+    id: 'bountyrail',
+    index: 4,
+    title: 'BOUNTYRAIL',
+    category: 'AGENTS',
+    categoryLabel: 'OPEN-SOURCE BOUNTIES',
+    year: '2026',
+    hook: 'Bounties that fund themselves, then pay out.',
+    description:
+      'Sponsors authorize a PayPal payment up front; the funds are held, not captured. An LLM judge scores the submitted patch against acceptance criteria, the maintainer confirms, and only then does capture release a PayPal Payout. The AI never holds capture credentials.',
+    reflection:
+      'Trust comes from what the AI cannot do. The judge produces a score and a reason, while the release endpoint still requires an explicit confirm from the maintainer.',
+    metrics: [
+      { value: '3/3', label: 'escrow states verified live' },
+      { value: '26', label: 'tests passing' },
+      { value: '0', label: 'capture creds for AI' },
+    ],
+    stack: ['Next.js', 'PayPal Orders + Payouts', 'GitHub webhooks', 'Groq'],
+    language: 'TypeScript',
+    color: '#2E7D32',
+    live: 'https://bountyrail.vercel.app',
+    code: 'https://github.com/Aryamanironman/bountyrail',
+    image: '/projects/bountyrail/0.webp',
+    image2: '/projects/bountyrail/1.webp',
+    imagePos: 'left top',
+  },
+  {
+    id: 'overturn',
+    index: 5,
+    title: 'OVERTURN',
+    category: 'AGENTS',
+    categoryLabel: 'LEGAL-ADJACENT AGENT',
+    year: '2026',
+    hook: 'An agent that writes the appeal a human can sign.',
+    description:
+      'Reads the policy, claim record and denial letter, then writes a dated cover letter, clause-tied rebuttals, a hash-chained evidence map and a missing-evidence list. Runs on live Zetaris JDBC case tables and Nightshift serving NVIDIA Nemotron 3 Ultra 550B.',
+    reflection:
+      'An agent writing legal-adjacent text should be judged on what it refuses to invent. Letting it answer "missing evidence" instead of guessing is a feature, not a gap.',
+    metrics: [
+      { value: '84/100', label: 'packet score, conditional' },
+      { value: '47', label: 'hash-chained evidence rows' },
+      { value: '0', label: 'fabricated lines' },
+    ],
+    stack: ['Zetaris JDBC', 'NVIDIA Nemotron 3 Ultra', 'Nightshift', 'Python'],
+    language: 'HTML',
+    color: '#1B44A0',
+    code: 'https://github.com/Aryamanironman/overturn',
+    image: '/projects/overturn/0.webp',
+    image2: '/projects/overturn/1.webp',
+    imagePos: 'center top',
+    fit: 'contain',
+  },
+  {
+    id: 'moodmix',
+    index: 6,
+    title: 'MOODMIX',
+    category: 'ML',
+    categoryLabel: 'REINFORCEMENT LEARNING',
+    year: '2026',
+    hook: 'A reinforcement-learning DJ that reads the room.',
+    description:
+      'A PPO agent sees 41 observations per step: track features, beat phase, vocal energy, spectral balance and deck state. It chooses when to start the transition, how to shape the EQ and how long the blend lasts. The Silver Booth console puts Auto, co-pilot and manual modes in a hardware-style interface.',
+    reflection:
+      'RL is not magic. The reward function is the product, and more time went into shaping "do not clash the vocals" than into tuning PPO.',
+    metrics: [
+      { value: '+14.9', label: 'return over baseline' },
+      { value: '0.116', label: 'low-band overlap' },
+      { value: '1M', label: 'PPO steps trained' },
+    ],
+    stack: ['Python', 'PPO', 'Flask', 'Web Audio', 'WebMIDI'],
+    language: 'Python',
+    color: '#6A1B9A',
+    code: 'https://github.com/Aryamanironman/moodmix-env',
+    image: '/projects/moodmix/0.webp',
+    image2: '/projects/moodmix/1.webp',
+  },
+  {
+    id: 'steadi',
+    index: 7,
+    title: 'STEADI',
+    category: 'PRODUCT',
+    categoryLabel: 'HEALTH TECH + 3D PRODUCT SITE',
+    year: '2026',
+    hook: 'Anti-tremor cutlery, designed for independence.',
+    description:
+      'A stabilising handle that grips the cutlery you already own, backed by a full business case: A$400 price, A$85.22 BOM, 78.7% headline margin and a five-year model. The product site is a scroll-driven 3D teardown with an X-ray mode that runs on a phone.',
+    reflection:
+      'The model found the constraint, and it is not demand. It is certification and trust: a medical-adjacent device cannot rely on price alone.',
+    metrics: [
+      { value: 'A$400', label: 'target unit price' },
+      { value: '78.7%', label: 'headline margin' },
+      { value: '1.3M', label: 'Australians in the pool' },
+    ],
+    stack: ['Three.js', 'React 19', 'Tailwind', 'pptxgenjs'],
+    language: 'HTML',
+    color: '#00796B',
+    live: 'https://aryamanironman.github.io/steadi-site/',
+    code: 'https://github.com/Aryamanironman/steadi-site',
+    image: '/projects/steadi/0.webp',
+    image2: '/projects/steadi/1.webp',
+    imagePos: 'left center',
+  },
+  {
+    id: 'sightline',
+    index: 8,
+    title: 'SIGHTLINE',
+    category: 'AGENTS',
+    categoryLabel: 'AR + PARSING',
+    year: '2026',
+    hook: 'Point your phone at a building. Know its future.',
+    description:
+      'An AR buyer’s agent built at the Microburbs Hackathon. It locks your position to about ±5 m, identifies the property, parses storeys out of free-text development applications and compares them to the building in front of you. Two-person team, Next.js 15.',
+    reflection:
+      'AR is only useful when it answers a question the real world cannot. "What is this building about to become?" is a better question than "what is this building called?"',
+    metrics: [
+      { value: '±5 m', label: 'location lock' },
+      { value: '45s', label: 'pitch film' },
+      { value: '2', label: 'person team' },
+    ],
+    stack: ['Next.js 15', 'AR', 'Microburbs API'],
+    language: 'Next.js',
+    color: '#006064',
+    status: 'Local build / private demo',
+    image: '/projects/sightline/0.webp',
+    image2: '/projects/sightline/1.webp',
+    imagePos: 'center top',
+  },
+  {
+    id: 'jobpilot',
+    index: 9,
+    title: 'JOBPILOT',
+    category: 'AGENTS',
+    categoryLabel: 'AUTOMATION + BROWSER AGENTS',
+    year: '2026',
+    hook: 'A job search that fills the forms for you.',
+    description:
+      'A local-first pipeline that reads a resume, shortlists roles across 34 boards, fills Greenhouse and Ashby forms with Playwright, and retrieves emailed security codes over IMAP. Review first, autopilot second: nothing submits without approval, and outreach is capped at 10 a day.',
+    reflection:
+      'The failure mode of automation is being annoying at scale. Review-first approvals and a daily cap keep the tool respectful of recruiters and candidates alike.',
+    metrics: [
+      { value: '34', label: 'boards wired' },
+      { value: '493', label: 'tests' },
+      { value: '2', label: 'applications submitted' },
+    ],
+    stack: ['Python', 'Playwright', 'FastAPI', 'SQLite', 'IMAP'],
+    language: 'Python',
+    color: '#1E63D0',
+    status: 'Local build / private repo',
+    image: '/projects/jobpilot/0.webp',
+    image2: '/projects/jobpilot/1.webp',
+    imagePos: 'left center',
+  },
+  {
+    id: 'lastword',
+    index: 10,
+    title: 'LASTWORD',
+    category: 'ML',
+    categoryLabel: 'OPEN SOURCE RAG',
+    year: '2026',
+    hook: 'The newest fact gets the last word.',
+    description:
+      'Post-retrieval RAG middleware that date-stamps chunks, groups by topic, sorts newest first, marks the winning chunk CURRENT and the rest SUPERSEDED, and assembles a context block with AS OF citations. On 10 conflicting-document queries it took stale answers from 7/10 to 0/10.',
+    reflection:
+      'Do not let the model decide what is current. Dates and provenance decide, and the model just reads the annotated block.',
+    metrics: [
+      { value: '7/10 → 0/10', label: 'stale answers' },
+      { value: '56', label: 'pytest tests' },
+      { value: '0', label: 'runtime dependencies' },
+    ],
+    stack: ['Python 3.10+', 'pytest', 'ruff', 'Vanilla JS demo'],
+    language: 'Python',
+    color: '#5D4037',
+    code: 'https://github.com/Aryamanironman/lastword',
+    image: '/projects/lastword/0.webp',
+    image2: '/projects/lastword/1.webp',
+  },
+  {
+    id: 'graphear',
+    index: 11,
+    title: 'GRAPHEAR',
+    category: 'WEB',
+    categoryLabel: 'ACCESSIBLE DATA SONIFICATION',
+    year: '2026',
+    hook: 'Hear the shape of your data.',
+    description:
+      'Turns any CSV into sound, plain language and a tactile print so a blind student can read a graph without seeing it. Pitch maps to value, sample order maps to rhythm and stereo pan separates series; the same numbers drive the audio, the text description and an SVG sized for swell paper. Built for STEMergent Hacks 2026.',
+    reflection:
+      'Accessibility is a format problem before it is a technology problem. Once the same numbers drive sound, text and touch, a student can pick the reading that works for them.',
+    metrics: [
+      { value: '3', label: 'outputs: sound, text, touch' },
+      { value: '64 → 8s', label: 'samples to audio' },
+      { value: '2026', label: 'STEMergent Hacks' },
+    ],
+    stack: ['Web Audio', 'SVG', 'HTML', 'Accessibility'],
+    language: 'HTML',
+    color: '#B45309',
+    live: 'https://aryamanironman.github.io/graphear/',
+    code: 'https://github.com/Aryamanironman/graphear',
+    image: '/projects/graphear/0.webp',
+    imagePos: 'left center',
+  },
+  {
+    id: 'steadi-ios',
+    index: 12,
+    title: 'STEADI iOS',
+    category: 'PRODUCT',
+    categoryLabel: 'NATIVE SWIFTUI DEMO',
+    year: '2026',
+    hook: 'The STEADI companion app, in native Swift.',
+    description:
+      'Native SwiftUI investor demo of the STEADI companion app for iOS 17+. Front-end only, with bundled mock data matching the pitch deck, zero dependencies and a simulator-first build.',
+    reflection:
+      'An investor demo has to feel like the product before the hardware exists. Native SwiftUI made the companion app tangible without a backend.',
+    metrics: [
+      { value: 'iOS 17+', label: 'minimum target' },
+      { value: '0', label: 'dependencies' },
+      { value: 'SwiftUI', label: 'interface layer' },
+    ],
+    stack: ['Swift', 'SwiftUI', 'Xcode'],
+    language: 'Swift',
+    color: '#00695C',
+    code: 'https://github.com/Aryamanironman/steadi-ios',
+  },
+  {
+    id: 'steadi-financial-model',
+    index: 13,
+    title: 'STEADI MODEL',
+    category: 'PRODUCT',
+    categoryLabel: 'FIVE-YEAR FINANCIAL MODEL',
+    year: '2026',
+    hook: 'Every figure sourced, every assumption visible.',
+    description:
+      'The five-year financial model behind STEADI, the assistive eating device for hand tremor. Priced in AUD and anchored to NDIS funding logic, with every figure carrying its source.',
+    reflection:
+      'A financial model is an argument, not a forecast. Sourcing every line let the numbers be challenged and improved instead of defended.',
+    metrics: [
+      { value: '5-year', label: 'planning horizon' },
+      { value: 'AUD', label: 'reporting currency' },
+      { value: 'NDIS', label: 'funding anchor' },
+    ],
+    stack: ['Financial modelling', 'HTML', 'Source citations'],
+    language: 'HTML',
+    color: '#2F6F5E',
+    code: 'https://github.com/Aryamanironman/steadi-financial-model',
+  },
+  {
+    id: 'laya-quiz',
+    index: 14,
+    title: 'LAYA QUIZ',
+    category: 'WEB',
+    categoryLabel: 'ADAPTIVE AI TRIVIA',
+    year: '2026',
+    hook: 'An AI game master that keeps moving the target.',
+    description:
+      'Adaptive trivia powered by Laya, a 421M-parameter open-source decision engine. Each round Laya picks the next category and difficulty from your performance. Faster answers score more, streaks multiply, and every game is ten questions.',
+    reflection:
+      'Adaptive difficulty is invisible when it works. The game master has to feel fair while constantly moving the target.',
+    metrics: [
+      { value: '421M', label: 'parameter game master' },
+      { value: '10', label: 'questions per game' },
+      { value: '2', label: 'stack: React + FastAPI' },
+    ],
+    stack: ['React 18', 'TypeScript', 'FastAPI', 'Laya'],
+    language: 'TypeScript',
+    color: '#7B1FA2',
+    live: 'https://aryamanironman.github.io/laya-quiz/',
+    code: 'https://github.com/Aryamanironman/laya-quiz',
+    image: '/projects/laya-quiz/0.webp',
+  },
+  {
+    id: 'marginplate',
+    index: 15,
+    title: 'MARGINPLATE',
+    category: 'WEB',
+    categoryLabel: 'FOOD-COST WATCHDOG',
+    year: '2026',
+    hook: 'Photograph an invoice. See every plate margin.',
+    description:
+      'A food-cost watchdog for independent restaurants. Photograph a supplier invoice and MarginPlate extracts line items, normalizes units, recomputes cost-per-plate across the menu and flags suppliers whose prices have crept up. Next.js 15 with Supabase row-level security on all eleven tables.',
+    reflection:
+      'No hardcoded metrics: every number on screen has to trace back to a stored invoice, or the dashboard is just decoration.',
+    metrics: [
+      { value: '11', label: 'Postgres tables' },
+      { value: 'RLS', label: 'per-org security' },
+      { value: '0', label: 'hardcoded metrics' },
+    ],
+    stack: ['Next.js 15', 'Supabase', 'PostgreSQL', 'TypeScript'],
+    language: 'TypeScript',
+    color: '#4E7A27',
+    live: 'https://marginplate-two.vercel.app',
+    code: 'https://github.com/Aryamanironman/marginplate',
+    image: '/projects/marginplate/0.webp',
+  },
+  {
+    id: 'portfolio-3d',
+    index: 16,
+    title: 'ORBIT',
+    category: 'WEB',
+    categoryLabel: 'SCROLL-DRIVEN 3D PORTFOLIO',
+    year: '2026',
+    hook: 'An earlier portfolio you fly through.',
+    description:
+      'A cinematic, scroll-driven 3D portfolio in Three.js: fly through a starfield past project cards, with a glass bubble-letter title, bloom post-processing, live GitHub repo data and mouse parallax.',
+    reflection:
+      'Motion is easy to add and hard to pace. The scroll container had to earn every viewport of travel; the earlier portfolio taught me what to keep for NIGHT SHIFT.',
+    metrics: [
+      { value: '5000vh', label: 'scroll stage' },
+      { value: '3', label: 'star layers' },
+      { value: 'LIVE', label: 'GitHub API data' },
+    ],
+    stack: ['Three.js', 'JavaScript', 'Vite', 'UnrealBloomPass'],
+    language: 'JavaScript',
+    color: '#283593',
+    live: 'https://portfolio-azure-tau-28.vercel.app',
+    code: 'https://github.com/Aryamanironman/portfolio',
+    image: '/projects/portfolio-3d/0.webp',
+  },
+  {
+    id: 'ai-space-explorer',
+    index: 17,
+    title: 'SPACE EXPLORER',
+    category: 'WEB',
+    categoryLabel: 'INTERACTIVE AI PLAYGROUND',
+    year: '2026',
+    hook: 'Explore the cosmos, draw constellations, chat with a guide.',
+    description:
+      'An immersive browser space experience built with React 19, Vite, Framer Motion and Tailwind. Explore the cosmos, draw constellations, dodge asteroids and chat with an AI spirit guide, all in one page.',
+    reflection:
+      'Play is a good way to learn state management. Every mini-experience needed its own physics, its own reset and a clean way back to the map.',
+    metrics: [
+      { value: '3', label: 'modes: draw, dodge, chat' },
+      { value: 'React 19', label: 'front end' },
+      { value: 'MIT', label: 'licence' },
+    ],
+    stack: ['React 19', 'Vite', 'Framer Motion', 'Tailwind CSS'],
+    language: 'JavaScript',
+    color: '#311B92',
+    code: 'https://github.com/Aryamanironman/Ai-space-explorer',
+  },
+  {
+    id: 'date-page',
+    index: 18,
+    title: 'SAY YES',
+    category: 'WEB',
+    categoryLabel: 'PLAYFUL SINGLE-PAGE SITE',
+    year: '2024',
+    hook: 'A love letter where the No button runs away.',
+    description:
+      'A single-page interactive love-letter-turned-website. The No button jumps to a random spot whenever the cursor approaches, each escape floats a new message across the screen, and Yes triggers a five-second cascade before the thank-you.',
+    reflection: 'A small joke is a great excuse to get collision detection and pointer timing right.',
+    metrics: [
+      { value: '11', label: 'floating messages' },
+      { value: '5s', label: 'animation cascade' },
+      { value: '1', label: 'page' },
+    ],
+    stack: ['HTML', 'CSS', 'Vanilla JS'],
+    language: 'JavaScript',
+    color: '#D81B60',
+    live: 'https://aryamanironman.github.io/',
+    code: 'https://github.com/Aryamanironman/Aryamanironman.github.io',
+  },
+  {
+    id: 'stock-analysts',
+    index: 19,
+    title: 'STOCK ANALYSTS',
+    category: 'ML',
+    categoryLabel: 'MARKET ANALYSIS + AI',
+    year: '2026',
+    hook: 'Indicators on the server, reasoning beside the signal.',
+    description:
+      'A full-stack stock analysis platform with live Yahoo Finance OHLCV data across five timeframes, server-side technical indicators (RSI, MACD, SMA, Bollinger Bands) and Gemini-powered price predictions with a trading signal, confidence, risk and multi-week targets.',
+    reflection:
+      'Indicators are arithmetic; trust is presentation. Showing confidence, risk and reasoning beside a signal made the prediction legible.',
+    metrics: [
+      { value: '4', label: 'indicator families' },
+      { value: '5', label: 'timeframes' },
+      { value: '5 min', label: 'data cache' },
+    ],
+    stack: ['React', 'Node.js', 'Yahoo Finance', 'Gemini'],
+    language: 'JavaScript',
+    color: '#1B5E20',
+    code: 'https://github.com/Aryamanironman/Stock-Anaylists',
+  },
+  {
+    id: 'health-buddy',
+    index: 20,
+    title: 'HEALTH BUDDY',
+    category: 'MORE',
+    categoryLabel: 'EARLY PROTOTYPE',
+    year: '2026',
+    hook: 'A starter kept as a first health-companion experiment.',
+    description:
+      'An early Next.js and TypeScript prototype exploring a personal health companion. It is a starter-stage repo, kept as a record of the idea rather than a finished product.',
+    reflection:
+      'Not every repo needs to ship. Starter prototypes are cheap places to test whether an idea deserves a real build.',
+    metrics: [
+      { value: 'Next.js', label: 'app router' },
+      { value: 'TypeScript', label: 'language' },
+      { value: '2026', label: 'started' },
+    ],
+    stack: ['Next.js', 'TypeScript', 'React'],
+    language: 'TypeScript',
+    color: '#00838F',
+    code: 'https://github.com/Aryamanironman/Health-buddy',
+  },
+  {
+    id: 'ai-ui-designer',
+    index: 21,
+    title: 'AI UI DESIGNER',
+    category: 'AGENTS',
+    categoryLabel: 'PROMPT TO UI COMPONENTS',
+    year: '2026',
+    hook: 'A prompt in, a live React component out.',
+    description:
+      'Turns a prompt into React and Tailwind UI components with a live preview and editable code in Monaco. A Node proxy keeps the NVIDIA API key off the client, and the model is asked for JSON only.',
+    reflection:
+      'Generated code is not the product until it is safe to run. Sandboxing the preview in an iframe and forcing JSON output made the result predictable.',
+    metrics: [
+      { value: 'Monaco', label: 'editable output' },
+      { value: 'iframe', label: 'sandboxed preview' },
+      { value: 'JSON', label: 'model contract' },
+    ],
+    stack: ['React', 'Vite', 'Tailwind', 'Monaco', 'NVIDIA API'],
+    language: 'JavaScript',
+    color: '#4527A0',
+    code: 'https://github.com/Aryamanironman/Ai-ui-designer',
+  },
+  {
+    id: 'aura-chat',
+    index: 22,
+    title: 'AURA CHAT',
+    category: 'WEB',
+    categoryLabel: 'REAL-TIME CHAT',
+    year: '2026',
+    hook: 'Instant messaging with a glassy canvas behind it.',
+    description:
+      'A real-time chat application with a futuristic glassmorphism UI and an interactive canvas experience. React and Vite on the client, Node.js, Express and Socket.io on the server.',
+    reflection:
+      'Realtime is mostly connection lifecycle. The UI feels instant only when sockets and reconnects are handled quietly.',
+    metrics: [
+      { value: 'Socket.io', label: 'transport' },
+      { value: '2', label: 'apps: client + server' },
+      { value: 'MIT', label: 'licence' },
+    ],
+    stack: ['React', 'Vite', 'Node.js', 'Express', 'Socket.io'],
+    language: 'JavaScript',
+    color: '#0277BD',
+    code: 'https://github.com/Aryamanironman/Aura-chat',
+  },
+  {
+    id: 'what-if-engine',
+    index: 23,
+    title: 'WHAT IF ENGINE',
+    category: 'AGENTS',
+    categoryLabel: 'CAUSE-AND-EFFECT SIMULATOR',
+    year: '2026',
+    hook: 'Enter a scenario. Watch the timeline unfold.',
+    description:
+      'An AI cause-and-effect simulator: enter any scenario and Groq LLaMA-3.3-70B generates a detailed timeline of colour-coded events. Multiple what-if scenarios can stack side by side with an animated orbital canvas.',
+    reflection:
+      'Simulations become useful when they are structured. Forcing a timeline of events turned a chat reply into something you can read at a glance.',
+    metrics: [
+      { value: '70B', label: 'LLaMA-3.3 via Groq' },
+      { value: 'N-way', label: 'scenario stacking' },
+      { value: 'Timeline', label: 'structured output' },
+    ],
+    stack: ['React 18', 'Vite', 'Tailwind', 'Framer Motion', 'Express', 'Groq'],
+    language: 'JavaScript',
+    color: '#4A148C',
+    code: 'https://github.com/Aryamanironman/Ai-cause-and-effect-simulator',
+  },
+  {
+    id: 'ai-emotional-companion',
+    index: 24,
+    title: 'AURA',
+    category: 'MORE',
+    categoryLabel: 'EMOTIONAL COMPANION PROTOTYPE',
+    year: '2026',
+    hook: 'A small experiment in supportive AI conversation.',
+    description:
+      'A Vite and React prototype for a supportive AI companion: a glowing voice orb, text and microphone input, a session history panel and a clear "not a therapist" disclaimer. Built as an early product experiment in calm, low-friction conversation.',
+    reflection:
+      'Tone is a product surface. In sensitive conversations, pacing and wording matter as much as the model behind them.',
+    metrics: [
+      { value: 'React', label: 'front end' },
+      { value: 'Vite', label: 'build tool' },
+      { value: '2026', label: 'prototype' },
+    ],
+    stack: ['React', 'Vite', 'JavaScript'],
+    language: 'JavaScript',
+    color: '#AD1457',
+    live: 'https://ai-emotional-companion.vercel.app',
+    code: 'https://github.com/Aryamanironman/ai-emotional-companion',
+    image: '/projects/ai-emotional-companion/0.webp',
+  },
+  {
+    id: 'ai-job-match',
+    index: 25,
+    title: 'AI JOB MATCH',
+    category: 'ML',
+    categoryLabel: 'RESUME + JOB MATCHING',
+    year: '2026',
+    hook: 'See the gap, then see the path across it.',
+    description:
+      'Analyses a resume against any job description: a 0 to 100 match score, strengths and weaknesses, skills-gap analysis, section-by-section feedback and a prioritized learning roadmap. React and Vite on the front, Express and Gemini 2.0 Flash behind it.',
+    reflection:
+      'A score is only useful if it comes with the path to improve it. The learning roadmap did more work than the number.',
+    metrics: [
+      { value: '0–100', label: 'match score' },
+      { value: 'Gemini 2.0', label: 'Flash analysis' },
+      { value: 'PDF', label: 'resume parsing' },
+    ],
+    stack: ['React', 'Vite', 'Tailwind v4', 'Node.js', 'Gemini 2.0 Flash'],
+    language: 'JavaScript',
+    color: '#1565C0',
+    code: 'https://github.com/Aryamanironman/ai-job-match',
+  },
+  {
+    id: 'ai-hand-music-studio',
+    index: 26,
+    title: 'HAND MUSIC',
+    category: 'ML',
+    categoryLabel: 'GESTURE TO MUSIC',
+    year: '2026',
+    hook: 'Play an instrument with your fingers and a webcam.',
+    description:
+      'Transforms hand gestures into music in real time through the laptop camera. MediaPipe Hands tracks landmarks, each finger maps to a note and Tone.js plays piano, synth or guitar. Raise several fingers for chords, then record and play it back.',
+    reflection:
+      'Latency is the instrument. Making tracking and audio feel immediate mattered more than adding more sounds.',
+    metrics: [
+      { value: '5', label: 'fingers to notes' },
+      { value: '3', label: 'instruments' },
+      { value: '0', label: 'controllers needed' },
+    ],
+    stack: ['MediaPipe Hands', 'Tone.js', 'React', 'Vite', 'Web Audio'],
+    language: 'JavaScript',
+    color: '#EF6C00',
+    live: 'https://ai-hand-music-studio.vercel.app',
+    code: 'https://github.com/Aryamanironman/ai-hand-music-studio',
+    image: '/projects/ai-hand-music-studio/0.webp',
+    imagePos: 'left top',
+  },
+  {
+    id: 'utsdinosoc',
+    index: 27,
+    title: 'UTS DINO SOC',
+    category: 'MORE',
+    categoryLabel: 'CLUB WEBSITE STUB',
+    year: '2025',
+    hook: 'A placeholder with a very good name.',
+    description: 'The repository for the UTS Dino Soc website, started in 2025 as a community site stub.',
+    reflection: 'A community site starts with a placeholder and a name. This one has not got much further yet.',
+    metrics: [
+      { value: '2025', label: 'created' },
+      { value: 'UTS', label: 'student society' },
+    ],
+    stack: ['Community site', 'Repository stub'],
+    language: 'HTML',
+    color: '#558B2F',
+    code: 'https://github.com/Aryamanironman/utsdinosoc',
+  },
+  {
+    id: 'hawkeye',
+    index: 28,
+    title: 'HAWKEYE',
+    category: 'MORE',
+    categoryLabel: 'EMPTY REPOSITORY',
+    year: '2026',
+    hook: 'An idea that is still just a repo name.',
+    description: 'An empty repository created in May 2026. No code has been pushed yet.',
+    reflection: 'Some ideas start as a repo name. This one has not left the napkin yet.',
+    metrics: [
+      { value: '2026', label: 'created' },
+      { value: '0', label: 'files pushed' },
+    ],
+    stack: ['Repository placeholder'],
+    language: 'None',
+    color: '#37474F',
+    code: 'https://github.com/Aryamanironman/Hawkeye',
+  },
+];
+
+export const categoryTabs: { label: string; value: Category | 'ALL' }[] = [
+  { label: 'ALL', value: 'ALL' },
+  { label: 'ML', value: 'ML' },
+  { label: 'AGENTS', value: 'AGENTS' },
+  { label: 'WEB', value: 'WEB' },
+  { label: 'PRODUCT', value: 'PRODUCT' },
+  { label: 'MORE', value: 'MORE' },
+];

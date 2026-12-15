@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Off the Shelf" />
+    <meta
+      name="description"
+      content="Aryaman Sharma — AI engineer in Sydney. Ten builds on a shelf: agents, ML systems, web experiments and one health-tech product."
+    />
+    <meta name="theme-color" content="#efebe2" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aryaman-theme');
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aryaman Sharma · Off the Shelf" />
+    <meta property="og:description" content="Applied AI engineer in Sydney. 28 builds on a shelf: agents, ML systems, web experiments, and one health-tech product." />
+    <meta property="og:image" content="https://aryaman-archive.vercel.app/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aryaman Sharma · Off the Shelf" />
+    <meta name="twitter:description" content="Applied AI engineer in Sydney. 28 builds on a shelf." />
+    <meta name="twitter:image" content="https://aryaman-archive.vercel.app/og.png" />
+    <title>Aryaman Sharma · Off the Shelf</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

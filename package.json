@@ -1,0 +1,32 @@
+{
+  "name": "off-the-shelf",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "motion": "^12.43.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  },
+  "description": "Aryaman Sharma portfolio: scroll-driven book intro and a curved 3D shelf of 28 builds.",
+  "homepage": "https://aryamanironman.github.io/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aryamanironman/off-the-shelf.git"
+  }
+}
