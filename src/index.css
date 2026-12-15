@@ -49,7 +49,7 @@
 
 @media (max-width: 767px) {
   :root {
-    --H: min(60vw, 40svh);
+    --H: min(70vw, 46svh);
   }
 }
 
